@@ -1,0 +1,27 @@
+meta {
+  name: Публикация карточки в подборке
+  type: http
+  seq: 8
+}
+
+post {
+  url: 127.0.0.1:8000/api/collections/1/add-cat/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTA1OTEyLCJqdGkiOiJiMmQzYzFmNTUyNzE0NzY0OTlhNGMwYWU0NzIxNDk4NiIsInVzZXJfaWQiOjZ9.F2DKTPvY7NKliRXwGkq_6t2F72OgXMwK8EqF5vxcvY0
+}
+
+body:json {
+  {
+    "cat_id": "3"
+  }
+}
+
+tests {
+  test("Публикация карточки в подборке", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Отклонение жалобы
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/api/reports/{{other_report_id}}/review/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderator_token}}
+}
+
+body:json {
+  {
+    "outcome": "dismissed",
+    "note": "Основание жалобы не подтвердилось."
+  }
+}
+
+vars:pre-request {
+  base_url: 127.0.0.1:8000
+  other_report_id: 2
+}
+
+tests {
+  test("Отклонение жалобы", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().status).to.eql("dismissed");
+  });
+}

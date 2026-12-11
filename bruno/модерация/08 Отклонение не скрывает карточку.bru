@@ -1,0 +1,17 @@
+meta {
+  name: Отклонение не скрывает карточку
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/api/cats/{{cat_id}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("Отклонение не скрывает карточку", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

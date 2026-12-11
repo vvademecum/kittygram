@@ -1,0 +1,17 @@
+meta {
+  name: кот
+  type: http
+  seq: 1
+}
+
+get {
+  url: 127.0.0.1:8000/api/cats/2/
+  body: none
+  auth: none
+}
+
+tests {
+  test("Гость видит карточку до жалобы", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

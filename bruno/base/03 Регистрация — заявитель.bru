@@ -1,0 +1,24 @@
+meta {
+  name: Регистрация — заявитель
+  type: http
+  seq: 3
+}
+
+post {
+  url: 127.0.0.1:8000/api/auth/users/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "hater_user",
+    "password": "qweasdasd123"
+  }
+}
+
+tests {
+  test("Регистрация — заявитель", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

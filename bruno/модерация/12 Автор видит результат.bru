@@ -1,0 +1,22 @@
+meta {
+  name: Автор видит результат
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{base_url}}/api/reports/1/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{reporter_token}}
+}
+
+tests {
+  test("Автор видит результат", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.eql("hidden");
+  });
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Получение JWT — модератор
+  type: http
+  seq: 1
+}
+
+post {
+  url: 127.0.0.1:8000/api/auth/jwt/create/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "moderator",
+    "password": "qweasd123"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("moderator_token", res.getBody().access);
+    const run = Date.now();
+    for (const role of ["owner", "reporter", "other"]) {
+      bru.setVar(role + "_username", "defense_" + role + "_" + run);
+    }
+  }
+}
+
+tests {
+  test("Получение JWT — модератор", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

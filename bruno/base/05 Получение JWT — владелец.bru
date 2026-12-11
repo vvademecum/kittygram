@@ -1,0 +1,30 @@
+meta {
+  name: Получение JWT — владелец
+  type: http
+  seq: 4
+}
+
+post {
+  url: 127.0.0.1:8000/api/auth/jwt/create/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "card_owner",
+    "password": "qweasdasd123"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("owner_token", res.getBody().access);
+  }
+}
+
+tests {
+  test("Получение JWT — владелец", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

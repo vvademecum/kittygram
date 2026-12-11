@@ -1,0 +1,27 @@
+meta {
+  name: Очередь необработанных жалоб
+  type: http
+  seq: 6
+}
+
+get {
+  url: 127.0.0.1:8000/api/reports/?status=pending&reason=spam
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: pending
+  reason: spam
+}
+
+auth:bearer {
+  token: {{moderator_token}}
+}
+
+tests {
+  test("Очередь необработанных жалоб", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().results.map(report => report.id)).to.include(bru.getVar("report_id"));
+  });
+}

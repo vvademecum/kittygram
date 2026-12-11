@@ -1,0 +1,28 @@
+meta {
+  name: права на модерацию
+  type: http
+  seq: 4
+}
+
+post {
+  url: 127.0.0.1:8000/api/reports/1/review/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{reporter_token}}
+}
+
+body:json {
+  {
+    "outcome": "hidden",
+    "note": "Проверка прав."
+  }
+}
+
+tests {
+  test("Пользователь не может принять решение", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

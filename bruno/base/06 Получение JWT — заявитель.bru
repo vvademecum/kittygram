@@ -1,0 +1,30 @@
+meta {
+  name: Получение JWT — заявитель
+  type: http
+  seq: 5
+}
+
+post {
+  url: 127.0.0.1:8000/api/auth/jwt/create/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "hater_user",
+    "password": "qweasdasd123"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("reporter_token", res.getBody().access);
+  }
+}
+
+tests {
+  test("Получение JWT — заявитель", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

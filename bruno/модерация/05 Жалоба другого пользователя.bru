@@ -1,0 +1,39 @@
+meta {
+  name: Жалоба другого пользователя
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/api/reports/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{other_token}}
+}
+
+body:json {
+  {
+    "cat": "{{cat_id}}",
+    "reason": "other",
+    "description": "Карточка требует проверки."
+  }
+}
+
+vars:pre-request {
+  base_url: 127.0.0.1:8000
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("other_report_id", res.getBody().id);
+  }
+}
+
+tests {
+  test("Жалоба другого пользователя", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Подача жалобы
+  type: http
+  seq: 3
+}
+
+post {
+  url: 127.0.0.1:8000/api/reports/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{reporter_token}}
+}
+
+body:json {
+  {
+    "cat": "3",
+    "reason": "spam",
+    "description": "В карточке размещена реклама."
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("report_id", res.getBody().id);
+  }
+}
+
+tests {
+  test("Подача жалобы", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().status).to.eql("pending");
+  });
+}

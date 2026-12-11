@@ -1,0 +1,21 @@
+meta {
+  name: Справочник причин
+  type: http
+  seq: 2
+}
+
+get {
+  url: 127.0.0.1:8000/api/report-reasons/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{reporter_token}}
+}
+
+tests {
+  test("Справочник причин", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

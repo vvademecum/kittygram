@@ -1,0 +1,34 @@
+meta {
+  name: Создание публичной подборки
+  type: http
+  seq: 7
+}
+
+post {
+  url: 127.0.0.1:8000/api/collections/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTA1OTEyLCJqdGkiOiJiMmQzYzFmNTUyNzE0NzY0OTlhNGMwYWU0NzIxNDk4NiIsInVzZXJfaWQiOjZ9.F2DKTPvY7NKliRXwGkq_6t2F72OgXMwK8EqF5vxcvY0
+}
+
+body:json {
+  {
+    "name": "Карточки для модерации",
+    "is_private": false
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("collection_id", res.getBody().id);
+  }
+}
+
+tests {
+  test("Создание публичной подборки", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

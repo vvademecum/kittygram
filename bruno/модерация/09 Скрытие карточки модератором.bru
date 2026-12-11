@@ -1,0 +1,33 @@
+meta {
+  name: Скрытие карточки модератором
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/api/reports/{{report_id}}/review/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderator_token}}
+}
+
+body:json {
+  {
+    "outcome": "hidden",
+    "note": "В карточке подтверждена реклама."
+  }
+}
+
+vars:pre-request {
+  report_id: 1
+}
+
+tests {
+  test("Скрытие карточки модератором", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().status).to.eql("hidden");
+  });
+}
